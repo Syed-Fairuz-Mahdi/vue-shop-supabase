@@ -79,11 +79,11 @@ watch(
       <!-- ================================================= -->
 
       <div class="hidden md:flex items-center gap-8">
-        <RouterLink to="/" class="hover:text-blue-600 transition"> Home </RouterLink>
+        <RouterLink to="/" class="hover:text-blue-600 transition" exact-active-class="text-blue-600 font-semibold"> Home </RouterLink>
 
-        <RouterLink to="/shop" class="hover:text-blue-600 transition"> Shop </RouterLink>
+        <RouterLink to="/shop" class="hover:text-blue-600 transition" active-class="text-blue-600 font-semibold"> Shop </RouterLink>
 
-        <RouterLink to="/cart" class="hover:text-blue-600 transition"> Cart </RouterLink>
+        <RouterLink to="/cart" class="hover:text-blue-600 transition" active-class="text-blue-600 font-semibold"> Cart </RouterLink>
       </div>
 
       <!-- ================================================= -->
@@ -93,7 +93,11 @@ watch(
       <div class="flex items-center gap-3 sm:gap-4">
         <!-- Cart -->
 
-        <RouterLink to="/cart" class="relative">
+        <RouterLink
+          to="/cart"
+          class="relative hover:text-blue-600 transition"
+          active-class="text-blue-600"
+        >
           <ShoppingCart class="w-6 h-6" />
 
           <span
@@ -106,8 +110,12 @@ watch(
 
         <!-- Wishlist -->
 
-        <RouterLink to="/wishlist" class="relative hidden sm:inline-block">
-          <Heart class="w-6 h-6" />
+        <RouterLink
+          to="/wishlist"
+          class="relative hidden sm:inline-block hover:text-blue-600 transition"
+          active-class="text-blue-600"
+        >
+          <Heart class="w-6 h-6" :fill="route.path === '/wishlist' ? 'currentColor' : 'none'" />
 
           <span
             v-if="wishlistStore.totalItems > 0"
